@@ -21,6 +21,8 @@ jobs:
         include:
           - image: caddy-dynamicdns
             dockerfile: images/ddns-cloudflare/Dockerfile
+          - image: caddy-docker-proxy
+            dockerfile: images/docker-proxy-cloudflare/Dockerfile
 
     steps:
       - name: Checkout
