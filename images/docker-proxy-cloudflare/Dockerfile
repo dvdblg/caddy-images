@@ -1,9 +1,13 @@
-ARG CADDY_VERSION=2
+ARG CADDY_VERSION=2.11.9
 
 FROM caddy:${CADDY_VERSION}-builder AS builder
+
 RUN xcaddy build \
-    --with github.com/lucaslorentz/caddy-docker-proxy/plugin/v2 \
-    --with github.com/caddy-dns/cloudflare
+    --with github.com/lucaslorentz/caddy-docker-proxy/v2@v2.13.1 \
+    --with github.com/caddy-dns/cloudflare@v0.2.4
+
+RUN /usr/bin/caddy help docker-proxy \
+    && /usr/bin/caddy list-modules | grep -Fx dns.providers.cloudflare
 
 FROM caddy:${CADDY_VERSION}
 COPY --from=builder /usr/bin/caddy /usr/bin/caddy

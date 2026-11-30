@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": ["custom.regex"],
+  "separateMinorPatch": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["images/*/Dockerfile"],
+      "matchStrings": ["ARG CADDY_VERSION=(?<currentValue>[^\\s]+)"],
+      "depNameTemplate": "caddy",
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["images/*/Dockerfile"],
+      "matchStrings": ["--with[ \\t]+(?<depName>[^\\s@]+)@(?<currentValue>[^\\s]+)"],
+      "datasourceTemplate": "go"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": ["docker", "go"],
+      "allowedVersions": "/^v?\\d+\\.\\d+\\.\\d+$/"
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "!/^v?0\\./",
+      "automerge": true
+    }
+  ]
+}
